@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dark Linktree - Ultra Effects</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Special+Elite&display=swap" rel="stylesheet">
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: #0a0a0a;
+      color: #e0e0e0;
+      font-family: 'Cinzel', serif;
+    }
+    .bg-video {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: brightness(0.5) contrast(1.3) grayscale(0.6);
+      z-index: 0;
+    }
+    .content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding-top: 60px;
+    }
+    h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 28px;
+      font-weight: 400;
+      letter-spacing: 2px;
+      color: #cfcfcf;
+      text-transform: uppercase;
+    }
+    .links {
+      margin-top: 40px;
+    }
+    .links a {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      width: 360px;
+      margin: 20px auto;
+      padding: 16px 24px;
+      background: rgba(10,10,10,0.95);
+      color: #d0d0d0;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-family: 'Special Elite', monospace;
+      letter-spacing: 1px;
+      box-shadow: 0 0 10px rgba(255,0,0,0.1);
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .links a:hover {
+      background: rgba(40,0,0,0.9);
+      color: #ff4444;
+      box-shadow: 0 0 20px rgba(255,0,0,0.4);
+      transform: translateY(-3px);
+    }
+    /* Ultra güçlü duman efekti */
+    .links a::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 200%; height: 200%;
+      background: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.15), transparent 60%),
+                  radial-gradient(circle at 80% 80%, rgba(255,255,255,0.15), transparent 60%);
+      animation: smokeFlow 10s infinite linear;
+      filter: blur(12px);
+      opacity: 0.7;
+      z-index: 1;
+    }
+    @keyframes smokeFlow {
+      0% { transform: translate(-15%, -15%); }
+      50% { transform: translate(20%, 20%); }
+      100% { transform: translate(-15%, -15%); }
+    }
+    /* Ultra güçlü noise/parazit efekti */
+    .links a::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(255,255,255,0.1),
+        rgba(255,255,255,0.1) 2px,
+        transparent 2px,
+        transparent 4px
+      );
+      animation: noise 0.15s infinite;
+      opacity: 0.4;
+      z-index: 2;
+    }
+    @keyframes noise {
+      from { background-position: 0 0; }
+      to { background-position: 0 100%; }
+    }
+    .links a span, .links a img {
+      position: relative;
+      z-index: 3; /* yazı ve ikon en üstte */
+    }
+    .links img {
+      width: 38px;
+      height: 38px;
+      background: #1a1a1a;
+      border-radius: 50%;
+      padding: 6px;
+      filter: grayscale(100%) brightness(1);
+    }
+                @keyframes aura {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.2); opacity: 0.9; }
+    }
+  
+    /* === PERFECTLY ALIGNED PROFILE FRAME === */
+                @keyframes auraPulse {
+      0%, 100% {
+        box-shadow: 0 0 10px #c43a3a, 0 0 25px rgba(196,58,58,0.7);
+      }
+      50% {
+        box-shadow: 0 0 15px #ff4a4a, 0 0 35px rgba(255,74,74,0.9);
+      }
+    }
+
+
+    /* === NAME STYLING === */
+    .name {
+      font-family: 'Cinzel', serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #f0f0f0;
+      position: relative;
+      display: inline-block;
+      animation: fadeName 6s infinite ease-in-out;
+      letter-spacing: 2px;
+    }
+    .name::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60%;
+      height: 2px;
+      background: #c43a3a;
+      box-shadow: 0 0 8px rgba(196,58,58,0.8);
+    }
+    @keyframes fadeName {
+      0%, 100% { opacity: 0.6; letter-spacing: 2px; }
+      50% { opacity: 1; letter-spacing: 6px; }
+    }
+
+
+    /* === NAME MIST FADE EFFECT === */
+    .name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 34px;
+      font-weight: 700;
+      color: rgba(240,240,240,0.85);
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      animation: mistFade 6s infinite ease-in-out;
+    }
+    @keyframes mistFade {
+      0%, 100% {
+        opacity: 0;
+        text-shadow: none;
+      }
+      50% {
+        opacity: 1;
+        text-shadow: 0 0 12px rgba(255,255,255,0.2),
+                     0 0 24px rgba(196,58,58,0.5);
+      }
+    }
+
+
+    /* === CENTER LOGO === */
+    
+
+    /* === RESTORED CENTERED LOGO + FRAME === */
+            
+
+    /* === NAME & BUTTON SPACING ADJUSTMENTS === */
+    .name {
+      margin-top: 12px;
+      margin-bottom: 8px;
+    }
+    .links {
+      margin-top: 15px;
+    }
+
+
+    
+    /* === INTRO LOADER FIXED === */
+    #loader {
+      position: fixed;
+      top:0; left:0;
+      width:100%; height:100%;
+      background:#000;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      z-index:9999;
+      animation: fadeOut 2.5s forwards 2s;
+    }
+
+    .intro-name {
+      font-family: 'Cinzel', serif;
+      font-size: 40px;
+      color: #c43a3a;
+      animation: glowIn 2s ease-in-out 1; /* sadece 1 kez */
+    }
+
+    @keyframes glowIn {
+      0% { opacity:0; text-shadow:none; }
+      50% { opacity:1; text-shadow:0 0 20px #c43a3a; }
+      100% { opacity:0; text-shadow:none; }
+    }
+
+    @keyframes fadeOut {
+      to { opacity:0; visibility:hidden; }
+    }
+
+    }
+
+
+    .motto {
+      margin-top: 20px;
+      font-family: 'Cinzel', serif;
+      font-size: 14px;
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      letter-spacing: 2px;
+      font-style: italic;
+    }
+
+@media (max-width: 600px) {
+    .name {
+    font-size: 18px !important;
+    letter-spacing: 1.5px !important;
+  }
+  .links a {
+    font-size: 14px !important;
+    padding: 10px 14px !important;
+    width: 90% !important;
+  }
+  .motto {
+    font-size: 12px !important;
+    margin-top: 12px !important;
+  }
+  .intro-text {
+    font-size: 28px !important;
+  }
+}
+
+
+.logo-wrapper {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  margin: 0 auto;
+}
+
+.logo {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  position: relative;
+  z-index: 2;
+}
+
+.logo-frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 3px solid rgba(255,255,255,0.3);
+  border-radius: 50%;
+  box-sizing: border-box;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Mobil */
+@media (max-width: 600px) {
+  .logo-wrapper {
+    width: 140px;
+    height: 140px;
+  }
+  .logo-frame {
+    border: 2px solid rgba(255,255,255,0.4);
+  }
+}
+
+
+/* --- Red Aura Glow Restore --- */
+.logo-wrapper::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  right: -6px;
+  bottom: -6px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  box-shadow:
+    0 0 30px rgba(196,58,58,0.35),
+    0 0 80px rgba(196,58,58,0.20);
+}
+
+.logo-frame {
+  box-shadow:
+    0 0 22px rgba(196,58,58,0.40),
+    0 0 60px rgba(196,58,58,0.25),
+    inset 0 0 8px rgba(196,58,58,0.15);
+}
+
+/* Mobile tweak: auranın yoğunluğunu boyuta göre optimize et */
+@media (max-width: 600px) {
+  .logo-wrapper::after {
+    top: -4px; left: -4px; right: -4px; bottom: -4px;
+    box-shadow:
+      0 0 22px rgba(196,58,58,0.40),
+      0 0 40px rgba(196,58,58,0.22);
+  }
+  .logo-frame {
+    box-shadow:
+      0 0 16px rgba(196,58,58,0.45),
+      0 0 40px rgba(196,58,58,0.22),
+      inset 0 0 6px rgba(196,58,58,0.15);
+  }
+}
+
+</style>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+<div id="loader">
+  <h1 class="intro-name">Lobo The Devil</h1>
+</div>
+
+
+  <!-- Video background -->
+  <video autoplay muted loop playsinline class="bg-video">
+    <source src="assets/video/background.mp4" type="video/mp4">
+  </video>
+
+  <!-- İçerik -->
+  <div class="content">
+    <div class="logo-wrapper"><div class="logo-frame"></div>
+      <img src="assets/images/logo.png" alt="Logo" class="logo">
+    </div>
+    <h2 class="name">ÖMÜR ARDA ACAR</h2>
+
+    
+  <div class="links">
+    <a href="[Link]" target="_blank">
+      <img src="assets/images/spotify.png" alt="Spotify">
+      <span>Spotify @ [User]</span>
+    </a>
+
+    <a href="[Link]" target="_blank">
+      <img src="assets/images/youtube.png" alt="YouTube">
+      <span>YouTube @ [User]</span>
+    </a>
+
+    <a href="[Link]" target="_blank">
+      <img src="assets/images/x.png" alt="X">
+      <span>X @ [User]</span>
+    </a>
+
+    <a href="[Link]" target="_blank">
+      <img src="assets/images/banaulas.png" alt="Bana Ulaş">
+      <span>Bana Ulaş</span>
+    </a>
+
+    <a href="[Link]" target="_blank">
+      <img src="assets/images/replit.png" alt="Replit">
+      <span>Replit @ [User]</span>
+    </a>
+
+    <!-- Motto buraya -->
+    <div class="motto">“la sangre es más dulce que la miel.”</div>
+  </div>
+
+  </div>
+
+</body>
+</html>
